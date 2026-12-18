@@ -124,21 +124,25 @@ main {
 ========================= */
 
 .info-container {
-    position: absolute;
+    position: relative;
     z-index: 500;
-    top: 195px;
-    left: 50%;
+
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+
     width: calc(100% - 80px);
     max-width: 1110px;
     min-height: 160px;
+
+    margin: -80px auto 0;
     padding: 30px 0;
-    transform: translateX(-50%);
+
     border-radius: 15px;
     background-color: var(--white);
+
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
+
 
 .info-item {
     padding: 0 30px;
