@@ -1,17 +1,10 @@
-
-/* =========================
-   1. CSS RESET
-========================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* =========================
-   2. ROOT VARIABLES
-========================= */
+   /* 2. ROOT VARIABLES */
 
 :root {
     --gray-950: hsl(0, 0%, 17%);
@@ -22,9 +15,9 @@
     --font-family: "Rubik", sans-serif;
 }
 
-/* =========================
-   3. GENERAL STYLING
-========================= */
+
+   /* 3. GENERAL STYLING */
+
 
 body {
     min-width: 320px;
@@ -38,9 +31,8 @@ main {
     min-height: 100vh;
 }
 
-/* =========================
-   4. HEADER SECTION
-========================= */
+   /* 4. HEADER SECTION */
+
 
 .hero {
     height: 280px;
@@ -59,9 +51,8 @@ main {
     font-weight: 500;
 }
 
-/* =========================
-   5. SEARCH FORM
-========================= */
+
+   /* 5. SEARCH FORM */
 
 #search-form {
     display: flex;
@@ -109,9 +100,9 @@ main {
     outline-offset: -3px;
 }
 
-/* =========================
-   6. ERROR MESSAGE
-========================= */
+
+   /* 6. ERROR MESSAGE */
+
 
 #error-message {
     margin-top: 8px;
@@ -119,9 +110,9 @@ main {
     font-size: 14px;
 }
 
-/* =========================
-   7. INFORMATION CARD
-========================= */
+/* 
+   7. INFORMATION CARD */
+
 
 .info-container {
     position: relative;
@@ -214,9 +205,8 @@ main {
     color: var(--gray-950);
 }
 
-/* =========================
-   11. MOBILE RESPONSIVENESS
-========================= */
+
+/* 11. MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
 

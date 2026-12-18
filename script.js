@@ -1,6 +1,6 @@
 // 1. API CONFIGURATION
 
-// Replace this value with your IPify API key.
+//your IPify API key.
 const API_KEY = "at_kZIw7jsmhgrRQLNlDvkbfve43Lqp2"; 
 
 const API_URL = "https://geo.ipify.org/api/v2/country,city";
@@ -31,7 +31,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const marker = L.marker(initialCoordinates).addTo(map);
 
 
-// 4. FETCH IP ADDRESS INFORMATION
+// 4. FETCH IP ADDRESS INFORMATION FROM THE API
 
 async function getIPAddress(searchQuery = "") {
 
