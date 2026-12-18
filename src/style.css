@@ -245,14 +245,22 @@ main {
     }
 
     .info-container {
-        top: 155px;
-        grid-template-columns: 1fr;
-        gap: 18px;
-        width: calc(100% - 48px);
-        max-width: 400px;
-        padding: 24px 15px;
-        text-align: center;
-    }
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    grid-template-columns: 1fr;
+    gap: 18px;
+
+    width: calc(100% - 48px);
+    max-width: 400px;
+
+    margin: -130px auto 0;
+    padding: 24px 15px;
+
+    text-align: center;
+}
 
     .info-item {
         padding: 0;
