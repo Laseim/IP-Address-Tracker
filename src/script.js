@@ -1,7 +1,7 @@
 // 1. API CONFIGURATION
 
 // Replace this value with your IPify API key.
-const API_KEY = "YOUR_API_KEY";
+const API_KEY = "at_kZIw7jsmhgrRQLNlDvkbfve43Lqp2"; 
 
 const API_URL = "https://geo.ipify.org/api/v2/country,city";
 
