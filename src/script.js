@@ -1,6 +1,7 @@
 // 1. API CONFIGURATION
 
-const API_KEY = "YOUR_IPIFY_API_KEY";
+// Replace this value with your IPify API key.
+const API_KEY = "YOUR_API_KEY";
 
 const API_URL = "https://geo.ipify.org/api/v2/country,city";
 
@@ -61,7 +62,13 @@ async function getIPAddress(searchQuery = "") {
 
         // Handle unsuccessful responses
         if (!response.ok) {
-            throw new Error("Unable to find IP address or domain.");
+            const errorDetails = await response.text();
+
+            console.error("IPify response:", errorDetails);
+
+            throw new Error(
+                `Something went wrong: ${response.status}. Check your API key and account access.`
+            );
         }
 
         const data = await response.json();
@@ -80,38 +87,55 @@ async function getIPAddress(searchQuery = "") {
 
 
 // 5. DISPLAY IP ADDRESS INFORMATION
-
 function displayIPAddress(data) {
 
     const { ip, location, isp: provider } = data;
 
-    // Update IP address
-    ipAddress.textContent = ip;
+    // Display IP address
+    ipAddress.textContent = ip || "Unavailable";
 
-    // Update location
-    locationElement.textContent =
-        `${location.city}, ${location.region} ${location.postalCode || ""}`;
+    // Display location
+    const city = location.city || location.region || "Unavailable";
+    const country = location.country || "";
 
-    // Update timezone
-    timezone.textContent = `UTC ${location.timezone}`;
+    locationElement.textContent = country
+        ? `${city}, ${country}`
+        : city;
 
-    // Update ISP
-    isp.textContent = provider || "Not available";
+    // Display timezone
+    timezone.textContent = location.timezone
+        ? `UTC ${location.timezone}`
+        : "Unavailable";
 
-    // Get geographical coordinates
-    const coordinates = [location.lat, location.lng];
+    // Display ISP
+    isp.textContent = provider || "Unavailable";
 
-    // Move map to the new location
-    map.setView(coordinates, 13);
+    // Check whether coordinates exist
+    const latitude = location.lat;
+    const longitude = location.lng;
 
-    // Move marker to the new location
-    marker.setLatLng(coordinates);
+    if (
+        typeof latitude === "number" &&
+        typeof longitude === "number"
+    ) {
 
-    // Update marker popup
-    marker.bindPopup(
-        `<strong>${location.city}, ${location.country}</strong>`
-    );
+        const coordinates = [latitude, longitude];
+
+        // Update map location
+        map.setView(coordinates, 13);
+
+        // Update marker
+        marker.setLatLng(coordinates);
+
+        marker.bindPopup(
+            `<strong>${city}, ${country}</strong>`
+        );
+
+    } else {
+        console.warn("Location coordinates are unavailable.");
+    }
 }
+
 
 // 6. SEARCH FORM EVENT LISTENER
 
